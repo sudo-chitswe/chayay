@@ -68,9 +68,3 @@ See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 ## GitHub Pages Deployment
 
 This repository deploys automatically to GitHub Pages via `.github/workflows/deploy.yml` on every push to `master`. `.nojekyll` is included so static assets (`index.html`, `preview.png`, `screenshot.png`, `chayay.png`, `CHANGELOG.md`) are served directly.
-
----
-
-## License
-
-ChaYay is open-source software licensed under the MIT License.
