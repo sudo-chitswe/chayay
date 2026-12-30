@@ -14,20 +14,24 @@
 
 ---
 
-## Downloads (v0.3.0 — Linux x86_64)
+## Downloads (v0.3.0 — Linux & Windows x86_64)
 
 Download the latest packages from [GitHub Releases](https://github.com/sudo-chitswe/chayay/releases/tag/v0.3.0):
 
-| Format | Filename | Install |
+| Platform / Format | Filename | Install |
 | :--- | :--- | :--- |
-| **AppImage** | `ChaYay-0.3.0-x86_64.AppImage` | `chmod +x ChaYay-0.3.0-x86_64.AppImage && ./ChaYay-0.3.0-x86_64.AppImage` |
+| **Linux AppImage** | `ChaYay-0.3.0-x86_64.AppImage` | `chmod +x ChaYay-0.3.0-x86_64.AppImage && ./ChaYay-0.3.0-x86_64.AppImage` |
 | **Debian / Ubuntu** | `chayay-iced_0.3.0_amd64.deb` | `sudo apt install ./chayay-iced_0.3.0_amd64.deb` |
-| **Portable Tarball** | `chayay-iced-v0.3.0-linux-x86_64.tar.gz` | `tar -xzf chayay-iced-v0.3.0-linux-x86_64.tar.gz && ./chayay-iced-v0.3.0-linux-x86_64/install.sh` |
-| **Standalone Binary** | `chayay-iced-linux-x86_64` | `chmod +x chayay-iced-linux-x86_64 && ./chayay-iced-linux-x86_64` |
+| **Linux Portable Tarball** | `chayay-iced-v0.3.0-linux-x86_64.tar.gz` | `tar -xzf chayay-iced-v0.3.0-linux-x86_64.tar.gz && ./chayay-iced-v0.3.0-linux-x86_64/install.sh` |
+| **Linux Standalone Binary** | `chayay-iced-linux-x86_64` | `chmod +x chayay-iced-linux-x86_64 && ./chayay-iced-linux-x86_64` |
+| **Windows Executable** | `ChaYay-0.3.0-windows-x86_64.exe` | `.\ChaYay-0.3.0-windows-x86_64.exe` |
+| **Windows Portable Zip** | `ChaYay-0.3.0-windows-x86_64.zip` | `Expand-Archive ChaYay-0.3.0-windows-x86_64.zip -DestinationPath ChaYay; .\ChaYay\chayay.exe` |
+
+> On Windows, editing, live Markdown preview, STIX Two LaTeX math, Mermaid diagrams, and interactive lightbox PNG/SVG export run natively. Background PDF export (`Ctrl+P`) is currently Linux WebKitGTK only.
 
 Verify downloads with `sha256sum -c SHA256SUMS`.
 
-Looking for the legacy Windows build? Download [ChaYay v0.2.6 (Flutter Desktop)](https://github.com/sudo-chitswe/chayay/releases/tag/0.2.6).
+Looking for the legacy Flutter Windows build? Download [ChaYay v0.2.6](https://github.com/sudo-chitswe/chayay/releases/tag/0.2.6).
 
 ---
 

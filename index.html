@@ -1338,7 +1338,7 @@
     <!-- Hero + Real Product Screenshot -->
     <section class="hero wrap" id="preview">
       <div class="hero-grid">
-        <p class="hero-meta tabular">v0.3.0 &middot; Linux x86_64 &middot; Rust + Iced &middot; MIT</p>
+        <p class="hero-meta tabular">v0.3.0 &middot; Linux &amp; Windows x86_64 &middot; Rust + Iced &middot; MIT</p>
         <h1>Native Markdown, math, and diagrams without the browser</h1>
         <p class="hero-sub">
           ChaYay is a local-first desktop editor written in Rust with Iced. Write Markdown beside live STIX Two LaTeX
@@ -1359,8 +1359,8 @@
             target="_blank" rel="noopener noreferrer">View v0.3.0 release</a>
         </div>
         <p class="hero-note">
-          Also available as <a href="#downloads">.deb, portable .tar.gz, and standalone binary</a>.
-          Legacy Windows build stays on <a href="https://github.com/sudo-chitswe/chayay/releases/tag/0.2.6"
+          Also available as <a href="#downloads">Windows (.exe &amp; .zip), .deb, portable .tar.gz, and Linux binary</a>.
+          Legacy Flutter Windows build stays on <a href="https://github.com/sudo-chitswe/chayay/releases/tag/0.2.6"
             target="_blank" rel="noopener noreferrer">v0.2.6</a>.
         </p>
       </div>
@@ -1484,15 +1484,17 @@
     <section class="section wrap" id="downloads">
       <div class="section-head">
         <h2>Download ChaYay v0.3.0</h2>
-        <p>Packaged for Linux x86_64. Pick the format that fits your distribution and verify integrity with SHA-256 checksums.</p>
+        <p>Packaged for Linux and Windows x86_64. Pick the format for your system and verify integrity with SHA-256 checksums.</p>
       </div>
 
       <div class="panel">
-        <div class="tab-row" role="group" aria-label="Linux package format">
-          <button type="button" class="tab-btn" data-pkg="appimage" aria-pressed="true">AppImage</button>
+        <div class="tab-row" role="group" aria-label="Package format">
+          <button type="button" class="tab-btn" data-pkg="appimage" aria-pressed="true">Linux AppImage</button>
           <button type="button" class="tab-btn" data-pkg="deb" aria-pressed="false">Debian / Ubuntu (.deb)</button>
-          <button type="button" class="tab-btn" data-pkg="tarball" aria-pressed="false">Portable (.tar.gz)</button>
-          <button type="button" class="tab-btn" data-pkg="binary" aria-pressed="false">Standalone binary</button>
+          <button type="button" class="tab-btn" data-pkg="tarball" aria-pressed="false">Linux Portable (.tar.gz)</button>
+          <button type="button" class="tab-btn" data-pkg="binary" aria-pressed="false">Linux Binary</button>
+          <button type="button" class="tab-btn" data-pkg="winexe" aria-pressed="false">Windows (.exe)</button>
+          <button type="button" class="tab-btn" data-pkg="winzip" aria-pressed="false">Windows Portable (.zip)</button>
         </div>
 
         <div class="dl-detail">
@@ -1525,15 +1527,18 @@
 
         <details class="disclosure">
           <summary>SHA-256 checksums (SHA256SUMS)</summary>
-          <pre class="checksum-box" tabindex="0" role="region" aria-label="SHA256SUMS"><code>26cc4eb1b239f379f8e29ba990a4fe3ef747fd099736c37b7df373c4bdbc8e2f  ChaYay-0.3.0-x86_64.AppImage
+          <pre class="checksum-box" tabindex="0" role="region" aria-label="SHA256SUMS"><code>6cb7a5e95e0d067e38da7f26c7ad64570bf6994807ce8cec34633d47d2ecc8e5  ChaYay-0.3.0-windows-x86_64.exe
+2b0f920239abd1a06bbf54b092de58d26c1105fdc377abbc731b88ff5926a5ad  ChaYay-0.3.0-windows-x86_64.zip
+26cc4eb1b239f379f8e29ba990a4fe3ef747fd099736c37b7df373c4bdbc8e2f  ChaYay-0.3.0-x86_64.AppImage
 1863ab517097b02bfadc1136c05f71e00143d4708ea15505d517541cb2f8c0d6  chayay-iced_0.3.0_amd64.deb
-fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0.3.0-linux-x86_64.tar.gz
-ac29e9837de55c8bcbe39b3d51eebd72cc6fa4c763e7d5a2337c5bec2f8f75a1  chayay-iced-linux-x86_64</code></pre>
+ac29e9837de55c8bcbe39b3d51eebd72cc6fa4c763e7d5a2337c5bec2f8f75a1  chayay-iced-linux-x86_64
+fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0.3.0-linux-x86_64.tar.gz</code></pre>
         </details>
 
         <p class="dl-footer-note">
-          Requirements: Linux x86_64 with GTK 3 and WebKitGTK 4.1 (for background PDF export).
-          Windows builds remain on the legacy Flutter release:
+          Requirements: Linux x86_64 with GTK 3 &amp; WebKitGTK 4.1 (for background PDF export), or Windows 10/11 (64-bit).
+          Background PDF export is currently Linux-only; editing, STIX Two math, Mermaid diagrams, and lightbox PNG/SVG export run natively on Windows.
+          Legacy Flutter Windows release:
           <a href="https://github.com/sudo-chitswe/chayay/releases/tag/0.2.6" target="_blank"
             rel="noopener noreferrer">ChaYay v0.2.6</a>.
         </p>
@@ -1579,7 +1584,7 @@ ac29e9837de55c8bcbe39b3d51eebd72cc6fa4c763e7d5a2337c5bec2f8f75a1  chayay-iced-li
                 <li>Moved session saving to a dedicated coalesced background thread (<code>save_session_async</code>) so typing never blocks on disk I/O.</li>
                 <li>Cached rendered math SVGs, Mermaid diagrams, and local images across document edits.</li>
                 <li>Centralized v0.3.0 versioning and updated release links to <code>github.com/sudo-chitswe/chayay</code>.</li>
-                <li>Packaged Linux x86_64 <code>.AppImage</code>, <code>.deb</code>, <code>.tar.gz</code>, standalone binary, and <code>SHA256SUMS</code>.</li>
+                <li>Packaged Linux x86_64 (<code>.AppImage</code>, <code>.deb</code>, <code>.tar.gz</code>, binary), Windows x86_64 (<code>.exe</code>, portable <code>.zip</code>), and combined <code>SHA256SUMS</code>.</li>
               </ul>
             </div>
           </div>
@@ -1756,6 +1761,22 @@ ac29e9837de55c8bcbe39b3d51eebd72cc6fa4c763e7d5a2337c5bec2f8f75a1  chayay-iced-li
           btn: "Download binary",
           hero: "Download binary (32.0 MB)",
           cmd: "chmod +x chayay-iced-linux-x86_64 && ./chayay-iced-linux-x86_64"
+        },
+        winexe: {
+          filename: "ChaYay-0.3.0-windows-x86_64.exe",
+          size: "25.5 MB (26,716,160 bytes)",
+          note: "Standalone Windows 10/11 (64-bit) GUI executable (PDF export is currently Linux-only)",
+          btn: "Download Windows .exe",
+          hero: "Download for Windows (25.5 MB)",
+          cmd: ".\\ChaYay-0.3.0-windows-x86_64.exe"
+        },
+        winzip: {
+          filename: "ChaYay-0.3.0-windows-x86_64.zip",
+          size: "11.2 MB (11,779,790 bytes)",
+          note: "Portable Windows 10/11 archive containing chayay.exe, README.md, and CHANGELOG.md",
+          btn: "Download Windows .zip",
+          hero: "Download Windows .zip (11.2 MB)",
+          cmd: "Expand-Archive ChaYay-0.3.0-windows-x86_64.zip -DestinationPath ChaYay; .\\ChaYay\\chayay.exe"
         }
       };
 
@@ -1795,6 +1816,12 @@ ac29e9837de55c8bcbe39b3d51eebd72cc6fa4c763e7d5a2337c5bec2f8f75a1  chayay-iced-li
       tabButtons.forEach((btn) => {
         btn.addEventListener("click", () => selectPackage(btn.dataset.pkg));
       });
+
+      const ua = (navigator.userAgent || "").toLowerCase();
+      const plat = (navigator.platform || "").toLowerCase();
+      if (plat.includes("win") || ua.includes("windows")) {
+        selectPackage("winexe");
+      }
 
       copyBtn.addEventListener("click", async () => {
         try {

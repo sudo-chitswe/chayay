@@ -32,7 +32,10 @@ Native Iced preview architecture, LaTeX math, interactive Mermaid lightbox, and 
   - `chayay-iced_0.3.0_amd64.deb`
   - `chayay-iced-v0.3.0-linux-x86_64.tar.gz` (with user-local `install.sh`)
   - `chayay-iced-linux-x86_64` (standalone stripped binary)
-  - `SHA256SUMS`
+- Automated Windows `x86_64` release build via GitHub Actions (`.github/workflows/build-windows.yml`) producing:
+  - `ChaYay-0.3.0-windows-x86_64.exe` (standalone GUI executable; background PDF export is currently Linux-only)
+  - `ChaYay-0.3.0-windows-x86_64.zip` (portable archive with `chayay.exe`, `README.md`, and `CHANGELOG.md`)
+- Combined `SHA256SUMS` covering all Linux and Windows release artifacts.
 
 ## [0.2.6] - 2026-08-08
 
