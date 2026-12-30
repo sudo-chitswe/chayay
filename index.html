@@ -7,7 +7,7 @@
   <meta name="color-scheme" content="dark light">
   <title>ChaYay (ချရေး) — Native Markdown, LaTeX &amp; Mermaid Editor</title>
   <meta name="description"
-    content="ChaYay (ချရေး) is a local-first desktop Markdown editor written in Rust with Iced. Native STIX Two LaTeX math, Mermaid diagrams with an interactive lightbox, and background PDF export.">
+    content="ChaYay (ချရေး) is a local-first desktop Markdown editor written in Rust. Native STIX Two LaTeX math, Mermaid diagrams with an interactive lightbox, and background PDF export.">
   <link rel="icon" type="image/png" href="chayay.png">
   <link rel="apple-touch-icon" href="chayay.png">
 
@@ -549,13 +549,6 @@
         gap: var(--space-6);
         max-width: 52rem;
         animation: rise 420ms var(--ease) both;
-      }
-
-      .hero-meta {
-        font-family: var(--font-mono);
-        font-size: 0.8125rem;
-        color: var(--text-3);
-        font-variant-numeric: tabular-nums;
       }
 
       .hero h1 {
@@ -1338,10 +1331,9 @@
     <!-- Hero + Real Product Screenshot -->
     <section class="hero wrap" id="preview">
       <div class="hero-grid">
-        <p class="hero-meta tabular">v0.3.0 &middot; Linux &amp; Windows x86_64 &middot; Rust + Iced &middot; MIT</p>
         <h1>Native Markdown, math, and diagrams without the browser</h1>
         <p class="hero-sub">
-          ChaYay is a local-first desktop editor written in Rust with Iced. Write Markdown beside live STIX Two LaTeX
+          ChaYay is a local-first desktop editor written in Rust. Write Markdown beside live STIX Two LaTeX
           math, native Mermaid diagrams with an interactive lightbox, syntax-highlighted code, and background PDF export.
         </p>
         <div class="hero-actions">
@@ -1355,8 +1347,8 @@
             </svg>
             <span id="hero-download-label">Download AppImage (13.2 MB)</span>
           </a>
-          <a href="https://github.com/sudo-chitswe/chayay/releases/tag/v0.3.0" class="btn btn-secondary"
-            target="_blank" rel="noopener noreferrer">View v0.3.0 release</a>
+          <a href="https://github.com/sudo-chitswe/chayay/releases/latest" class="btn btn-secondary"
+            target="_blank" rel="noopener noreferrer">View releases</a>
         </div>
         <p class="hero-note">
           Also available as <a href="#downloads">Windows (.exe &amp; .zip), .deb, portable .tar.gz, and Linux binary</a>.
@@ -1370,7 +1362,7 @@
           <div class="frame-bar">
             <span class="frame-title">
               <span class="frame-dot" aria-hidden="true"></span>
-              showcase.md — Split View (v0.3.0)
+              showcase.md — Split View
             </span>
             <button type="button" class="inspect-btn" id="open-lightbox-btn" command="show-modal"
               commandfor="preview-dialog">
@@ -1381,14 +1373,14 @@
             </button>
           </div>
           <button type="button" class="frame-media" id="preview-image-trigger"
-            aria-label="Open full-size ChaYay v0.3.0 screenshot">
+            aria-label="Open full-size ChaYay screenshot">
             <img src="preview.png"
-              alt="ChaYay v0.3.0 split view displaying workspace sidebar, tabs, toolbar, Markdown source with Myanmar heading, blockquote, inline and display STIX Two LaTeX math, Mermaid diagram with lightbox buttons, GFM table, syntax-highlighted Rust code, and task list checkboxes"
+              alt="ChaYay split view displaying workspace sidebar, tabs, toolbar, Markdown source with Myanmar heading, blockquote, inline and display STIX Two LaTeX math, Mermaid diagram with lightbox buttons, GFM table, syntax-highlighted Rust code, and task list checkboxes"
               width="1280" height="840" fetchpriority="high">
           </button>
         </div>
         <figcaption>
-          Actual Linux desktop capture of ChaYay v0.3.0 rendering Markdown, Myanmar script (<span lang="my">ချရေး</span>),
+          Actual Linux desktop capture of ChaYay rendering Markdown, Myanmar script (<span lang="my">ချရေး</span>),
           STIX Two equations, Mermaid diagrams, GFM tables, highlighted Rust code, and task lists in a single split view.
         </figcaption>
       </figure>
@@ -1397,8 +1389,8 @@
     <!-- Features -->
     <section class="section wrap" id="features">
       <div class="section-head">
-        <h2>Everything rendered natively inside Iced</h2>
-        <p>Version 0.3.0 drops the embedded WebView preview in favor of pure-Rust rendering widgets, keeping typing responsive and memory overhead low.</p>
+        <h2>Everything rendered natively in Rust</h2>
+        <p>ChaYay drops embedded WebView previews in favor of pure-Rust rendering, keeping typing responsive and memory overhead low.</p>
       </div>
 
       <div class="features-layout">
@@ -1410,11 +1402,11 @@
             <h3>Pure-Rust native preview</h3>
           </div>
           <p>
-            Markdown parses and renders directly to Iced widgets instead of routing every edit through a browser engine.
+            Markdown parses and renders directly with native Rust widgets instead of routing every edit through a browser engine.
             Resize and focus flicker from X11/WebView embedding are gone, and syntax-highlighted code blocks, GFM tables,
             task lists, footnotes, and local images stay crisp across dark and light themes.
           </p>
-          <p class="feature-spec">pulldown-cmark &middot; iced::highlighter &middot; native table &amp; inline flow</p>
+          <p class="feature-spec">pulldown-cmark &middot; syntax highlighting &middot; native table &amp; inline flow</p>
         </article>
 
         <article class="feature feature-narrow">
@@ -1483,7 +1475,7 @@
     <!-- Downloads -->
     <section class="section wrap" id="downloads">
       <div class="section-head">
-        <h2>Download ChaYay v0.3.0</h2>
+        <h2>Download ChaYay</h2>
         <p>Packaged for Linux and Windows x86_64. Pick the format for your system and verify integrity with SHA-256 checksums.</p>
       </div>
 
@@ -1549,7 +1541,7 @@ fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0
     <section class="section wrap" id="changelog">
       <div class="section-head">
         <h2>Changelog</h2>
-        <p>Release notes for ChaYay v0.3.0 and earlier milestones. Full history is also available in <a
+        <p>Release notes for ChaYay. Full history is also available in <a
             href="CHANGELOG.md" style="text-decoration: underline; text-underline-offset: 3px;">CHANGELOG.md</a>.</p>
       </div>
 
@@ -1567,7 +1559,7 @@ fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0
             <div class="changelog-group">
               <h4>Added</h4>
               <ul>
-                <li>Pure-Rust native Iced Markdown preview (<code>src/native_preview/</code>) with zero embedded WebView overhead.</li>
+                <li>Pure-Rust native Markdown preview (<code>src/native_preview/</code>) with zero embedded WebView overhead.</li>
                 <li>Native LaTeX math typesetting via <code>latex-rust</code> with embedded STIX Two Math font for inline and display equations.</li>
                 <li>Native Mermaid diagram renderer with GPU-rasterized interactive lightbox (zoom, pan, fit, 100%, Save PNG, Save SVG).</li>
                 <li>Isolated background PDF export worker (<code>--export-pdf-worker</code>) using offscreen WebKitGTK with audio probes disabled.</li>
@@ -1579,11 +1571,11 @@ fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0
             <div class="changelog-group">
               <h4>Changed, performance &amp; packaging</h4>
               <ul>
-                <li>Removed <code>wry</code> and <code>iced_wry</code> from the main window to eliminate X11 resize and focus flicker.</li>
+                <li>Removed embedded WebView preview from the main window to eliminate X11 resize and focus flicker.</li>
                 <li>Streamlined top bar into <code>Explorer</code>, <code>File</code>, <code>Workspace</code>, <code>View</code>, and <code>Help</code> menus alongside <code>Editor</code>, <code>Split</code>, and <code>Preview</code> modes.</li>
                 <li>Moved session saving to a dedicated coalesced background thread (<code>save_session_async</code>) so typing never blocks on disk I/O.</li>
                 <li>Cached rendered math SVGs, Mermaid diagrams, and local images across document edits.</li>
-                <li>Centralized v0.3.0 versioning and updated release links to <code>github.com/sudo-chitswe/chayay</code>.</li>
+                <li>Centralized versioning and updated release links to <code>github.com/sudo-chitswe/chayay</code>.</li>
                 <li>Packaged Linux x86_64 (<code>.AppImage</code>, <code>.deb</code>, <code>.tar.gz</code>, binary), Windows x86_64 (<code>.exe</code>, portable <code>.zip</code>), and combined <code>SHA256SUMS</code>.</li>
               </ul>
             </div>
@@ -1624,12 +1616,12 @@ fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0
             <summary>
               <span class="older-title">
                 <span class="older-ver">v0.1.0</span>
-                <span class="older-label">Initial Rust + Iced prototype</span>
+                <span class="older-label">Initial Rust prototype</span>
               </span>
               <time class="release-date" datetime="2026-11-04">2026-11-04</time>
             </summary>
             <ul>
-              <li>Initial ChaYay Rust and Iced desktop Markdown editor with multi-tab editing, workspace browsing, live preview, and session restoration.</li>
+              <li>Initial ChaYay Rust desktop Markdown editor with multi-tab editing, workspace browsing, live preview, and session restoration.</li>
             </ul>
           </details>
         </div>
@@ -1700,7 +1692,7 @@ fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <img src="chayay.png" alt="" width="20" height="20">
-        <span>ChaYay (<span lang="my">ချရေး</span>) &middot; v0.3.0 &middot; MIT License</span>
+        <span>ChaYay (<span lang="my">ချရေး</span>) &middot; MIT License</span>
       </div>
       <div class="footer-links">
         <a href="#downloads">Downloads</a>
@@ -1714,14 +1706,14 @@ fdce91f0ecfaa62d8c2b9db653f475c69645ce9778e89e84b045ad86b69bca97  chayay-iced-v0
   <!-- Full-size Screenshot Dialog -->
   <dialog id="preview-dialog" class="preview-dialog" closedby="any" aria-labelledby="preview-dialog-title">
     <div class="dialog-bar">
-      <h1 id="preview-dialog-title">ChaYay v0.3.0 — showcase.md (1280×840)</h1>
+      <h1 id="preview-dialog-title">ChaYay — showcase.md (1280×840)</h1>
       <form method="dialog">
         <button type="submit" class="btn btn-secondary btn-sm" autofocus>Close</button>
       </form>
     </div>
     <div class="dialog-body">
       <img src="preview.png"
-        alt="Full-size ChaYay v0.3.0 split view screenshot showing workspace sidebar, editor, STIX Two LaTeX math, Mermaid diagram, GFM table, highlighted Rust code, and task list"
+        alt="Full-size ChaYay split view screenshot showing workspace sidebar, editor, STIX Two LaTeX math, Mermaid diagram, GFM table, highlighted Rust code, and task list"
         width="1280" height="840" loading="lazy">
     </div>
   </dialog>
