@@ -1,52 +1,72 @@
-# ChaYay(ချရေး)
+# ChaYay (ချရေး)
 
+<p align="center">
+  <img src="chayay.png" width="96" height="96" alt="ChaYay logo">
+</p>
 
-**ChaYay** is a lightweight, Markdown and text editor designed for Windows (and soon Linux). By utilizing Flutter's native desktop compilation and Microsoft's **Fluent Design System**, ChaYay stands as a fast and responsive alternative to bloated Electron-based editors.
-
----
-
-## 🎨 Screenshot
-
-![ChaYay Release Features Showcase](screenshot.png)
+**ChaYay** is a lightweight, local-first Markdown, LaTeX math, and Mermaid diagram desktop editor written in **Rust with Iced**. Release v0.3.0 replaces the embedded WebView preview with a pure-Rust native renderer, embedded STIX Two math typesetting, an interactive GPU-rasterized Mermaid lightbox, and isolated background PDF export.
 
 ---
 
-## 📥 Downloads
+## Screenshot
 
-Grab the latest preview executable for Windows from our [Releases](../../releases) section!
+![ChaYay v0.3.0 split view showing Markdown editor, Myanmar heading, STIX Two LaTeX math, Mermaid diagram, GFM table, syntax-highlighted Rust code, and task list](screenshot.png)
 
-*   **Windows (x64):** Download the latest `.exe` or `.zip` artifact.
+---
 
-### System Requirements
-*   Windows 10 or Windows 11 (64-bit)
+## Downloads (v0.3.0 — Linux x86_64)
 
-## 🚀 Getting Started
+Download the latest packages from [GitHub Releases](https://github.com/sudo-chitswe/chayay/releases/tag/v0.3.0):
 
-1. Download the latest Windows release from the Releases page.
-2. Extract the archive (if applicable) and launch `chayay.exe`.
-3. Open a folder or use the Windows Explorer context menu to start writing!
+| Format | Filename | Install |
+| :--- | :--- | :--- |
+| **AppImage** | `ChaYay-0.3.0-x86_64.AppImage` | `chmod +x ChaYay-0.3.0-x86_64.AppImage && ./ChaYay-0.3.0-x86_64.AppImage` |
+| **Debian / Ubuntu** | `chayay-iced_0.3.0_amd64.deb` | `sudo apt install ./chayay-iced_0.3.0_amd64.deb` |
+| **Portable Tarball** | `chayay-iced-v0.3.0-linux-x86_64.tar.gz` | `tar -xzf chayay-iced-v0.3.0-linux-x86_64.tar.gz && ./chayay-iced-v0.3.0-linux-x86_64/install.sh` |
+| **Standalone Binary** | `chayay-iced-linux-x86_64` | `chmod +x chayay-iced-linux-x86_64 && ./chayay-iced-linux-x86_64` |
 
-## ⌨️ Accelerator Keys Cheatsheet
+Verify downloads with `sha256sum -c SHA256SUMS`.
 
-Use these global keyboard shortcuts to speed up your workflow:
+Looking for the legacy Windows build? Download [ChaYay v0.2.6 (Flutter Desktop)](https://github.com/sudo-chitswe/chayay/releases/tag/0.2.6).
+
+---
+
+## What's New in v0.3.0
+
+See [CHANGELOG.md](CHANGELOG.md) for the full release history.
+
+- Native Rust/Iced Markdown preview with syntax-highlighted code blocks, GFM tables, task lists, footnotes, and local images.
+- Inline and display LaTeX math via `latex-rust` with embedded STIX Two Math font.
+- Native Mermaid diagrams via `mermaid-rs-renderer` with interactive lightbox (zoom, pan, fit, 100%, PNG/SVG export).
+- Isolated background PDF export (`--export-pdf-worker`) so exporting never blocks typing.
+- Asynchronous coalesced session persistence and System/Dark/Light themes.
+
+---
+
+## Keyboard Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
-| **`Ctrl + N`** | Create a new unsaved tab |
-| **`Ctrl + S`** | Save current tab |
-| **`Ctrl + W`** | Close current tab |
-| **`Ctrl + P`** | Export markdown to PDF |
-| **`F2`** | Rename selected workspace file/folder |
-| **`Delete`** | Delete selected workspace file/folder |
+| `Ctrl + N` | New tab |
+| `Ctrl + O` | Open file |
+| `Ctrl + S` | Save current document |
+| `Ctrl + W` | Close active tab |
+| `Ctrl + B` | Toggle Explorer sidebar |
+| `Ctrl + P` | Export to PDF |
+| `Ctrl + ,` | Font & editor settings |
+| `Ctrl + Z` / `Ctrl + Shift + Z` | Undo / Redo |
+| `Ctrl + +` / `Ctrl + -` / `Ctrl + 0` | Adjust or reset preview font size |
+| `F2` / `Delete` | Rename or delete selected workspace item |
+| `+` / `-` / `0` / `1` / `Esc` | Mermaid lightbox zoom, fit, 100%, close |
 
 ---
 
-## 🌐 GitHub Pages Deployment Setup
+## GitHub Pages Deployment
 
-This repository includes full support for hosting on **GitHub Pages**:
+This repository deploys automatically to GitHub Pages via `.github/workflows/deploy.yml` on every push to `master`. `.nojekyll` is included so static assets (`index.html`, `preview.png`, `screenshot.png`, `chayay.png`, `CHANGELOG.md`) are served directly.
 
-1. **Automatic GitHub Actions Workflow**: `.github/workflows/deploy.yml` automatically builds and deploys static assets to GitHub Pages on every push to `main` / `master`.
-2. **Jekyll Bypass Config**: `.nojekyll` is included to ensure all assets (`index.html`, `chayay.png`, `preview.png`) are served directly.
-3. **Enable GitHub Pages in Repository Settings**:
-   - Go to your GitHub repository **Settings** → **Pages**.
-   - Under **Build and deployment** → **Source**, select **GitHub Actions**.
+---
+
+## License
+
+ChaYay is open-source software licensed under the MIT License.
